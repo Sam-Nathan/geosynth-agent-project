@@ -1,0 +1,54 @@
+alias,unit_id,seen_in
+Bengaluru City,bengaluru_city,CR 2026-09; CIK 2025
+Mysuru City,mysuru_city,CR 2026-09; CIK 2025
+Hubballi Dharwad City,hubballi_dharwad_city,CR 2026-09; CIK 2025
+Hubballi Dharwad,hubballi_dharwad_city,CR 2026-09 p18 (header split over two lines)
+Mangaluru City,mangaluru_city,CR 2026-09; CIK 2025
+Mangalooru City,mangaluru_city,CR 2026-09 p18
+Belagavi City,belagavi_city,CR 2026-09; CIK 2025
+Kalaburagi City,kalaburagi_city,CR 2026-09
+Kalaburgi City,kalaburagi_city,CIK 2025
+Bengaluru Dist,bengaluru_district,CR 2026-09
+Bengaluru District,bengaluru_district,CR 2026-09 p18; CIK 2025
+Bengaluru South,bengaluru_south,CR 2026-09
+Ramanagara,bengaluru_south,CIK 2025
+Tumakuru,tumakuru,CR 2026-09; CIK 2025
+Kolar,kolar,CR 2026-09; CIK 2025
+Chickballapura,chikkaballapura,CR 2026-09
+Chikkaballapura,chikkaballapura,CIK 2025
+K.G.F,kgf,CR 2026-09
+KGF,kgf,CIK 2025
+Chitradurga,chitradurga,CR 2026-09; CIK 2025
+Davanagere,davanagere,CR 2026-09; CIK 2025
+Shivamogga,shivamogga,CR 2026-09
+Shimoga,shivamogga,CIK 2025
+Haveri,haveri,CR 2026-09; CIK 2025
+Dakshina Kannada,dakshina_kannada,CR 2026-09; CIK 2025
+Udupi,udupi,CR 2026-09; CIK 2025
+Chikkamagaluru,chikkamagaluru,CR 2026-09; CIK 2025
+Uttara Kannada,uttara_kannada,CR 2026-09; CIK 2025
+Belagavi Dist,belagavi_district,CR 2026-09
+Belagavi District,belagavi_district,CIK 2025
+Bagalkot,bagalkot,CR 2026-09; CIK 2025
+Vijayapur,vijayapura,CR 2026-09
+Vijayapura,vijayapura,CIK 2025
+Dharwad,dharwad,CR 2026-09; CIK 2025
+Gadag,gadag,CR 2026-09; CIK 2025
+Kalaburagi,kalaburagi,CR 2026-09
+Kalaburgi,kalaburagi,CIK 2025
+Bidar,bidar,CR 2026-09; CIK 2025
+Yadgir,yadgir,CR 2026-09
+Yadgiri,yadgir,CIK 2025
+Mysuru Dist,mysuru_district,CR 2026-09
+Mysuru District,mysuru_district,CR 2026-09 p18; CIK 2025
+Mandya,mandya,CR 2026-09; CIK 2025
+Chamarajanagar,chamarajanagar,CR 2026-09
+Chamarajnagar,chamarajanagar,CIK 2025
+Hassan,hassan,CR 2026-09; CIK 2025
+Kodagu,kodagu,CR 2026-09; CIK 2025
+Ballari,ballari,CR 2026-09; CIK 2025
+Koppal,koppal,CR 2026-09; CIK 2025
+Raichur,raichur,CR 2026-09; CIK 2025
+Vijayanagara,vijayanagara,CR 2026-09; CIK 2025
+Karnataka Railways,karnataka_railways,CR 2026-09
+KRailways,karnataka_railways,CIK 2025

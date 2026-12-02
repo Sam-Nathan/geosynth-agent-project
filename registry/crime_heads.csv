@@ -1,0 +1,23 @@
+head_id,label_in_report,group,law_sections_in_report,notes
+murder,MURDER,violent,Sec.302/303 IPC; 103/104 BNS,
+attempt_to_murder,ATTEMPT TO MURDER,violent,Sec.307 IPC; 109 BNS,
+rape,RAPE,women,Sec.376 and 376(A)-(D) IPC; 64-71 BNS,
+dacoity,DACOITY,property_violent,,
+robbery,ROBBERY,property_violent,,Narrative total adds chain snatching (CR 2026-09: 46 + 61 = 107)
+burglary_day,BURGLARY - DAY,property,,
+burglary_night,BURGLARY - NIGHT,property,,
+theft,THEFT,property,,Narrative total adds snatching (CR 2026-09: 1514 + 38 = 1552)
+snatching,SNATCHING,property,304 BNS,Head created by BNS (July 2024); absent before then - check older reports
+riots,RIOTS,public_order,,
+hurt,CASES OF HURT,violent,,
+cruelty_by_husband,CRUELTY BY HUSBAND,women,,
+dowry_deaths,DOWRY DEATHS,women,,
+road_accident_fatal,FATAL,road_accident,,Road accidents - decide whether to forecast
+road_accident_nonfatal,NON-FATAL,road_accident,,Road accidents - decide whether to forecast
+molestation,MOLESTATION,women,,
+sc_st_poa,SC/ST ACT,sll,SC/ST (Prevention of Atrocities) Act,
+gambling,GAMBLING,sll,,
+dp_act,DP ACT,sll,,Expansion of DP not printed in the table - confirm
+cyber_it_act,CYBER CRIME (INFORMATION TECHNOLOGY ACT),cyber,IT Act,
+pocso_rape,POCSO RAPE,children,POCSO Act,
+pocso_others,POCSO OTHERS,children,POCSO Act,

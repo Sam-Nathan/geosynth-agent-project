@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Large or regenerable data. Official KSP PDFs in data/raw/ksp ARE committed:
+# the cloud sessions cannot download them from ksp.karnataka.gov.in.
+data/raw/open/*
+!data/raw/open/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+
+ksp_pdfs/
+ksp_pdfs.zip
