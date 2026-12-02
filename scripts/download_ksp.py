@@ -4,27 +4,24 @@
 Run this on a computer in India. ksp.karnataka.gov.in refuses connections
 from cloud machines abroad, so it cannot run in the cloud session.
 
-It reads two KSP pages, finds every PDF link on them, downloads each PDF and
-gives it a consistent name:
+It reads two KSP pages, finds every PDF link on them, downloads each PDF
+into this repository and gives it a consistent name:
 
-    ksp_pdfs/monthly/ksp_crime_review_2023_01.pdf ... (Monthly Crime Review)
-    ksp_pdfs/annual/ksp_crime_in_karnataka_2015.pdf ... (Crime in Karnataka)
-
-It also writes manifest.csv (source URL, link text, size, SHA-256).
-
-Recommended: run it from inside your clone of the geosynth-agent repo with
-    python scripts/download_ksp.py --out data/raw/ksp
-then commit and push data/raw/ksp. (--zip also makes one zip file, if you
-prefer to upload that instead.)
+    data/raw/ksp/monthly/ksp_crime_review_2023_01.pdf ...    (Monthly Crime Review)
+    data/raw/ksp/annual/ksp_crime_in_karnataka_2015.pdf ...  (Crime in Karnataka)
+    data/raw/ksp/manifest.csv   (source URL, link text, size, SHA-256)
 
 Needs only Python 3.8+ (no extra packages).
 
-Usage:
-    python download_ksp.py               # discover links and download
-    python download_ksp.py --list-only   # only show what it found
-    python download_ksp.py --from-html monthly=saved_monthly.html annual=saved_annual.html
-        # use pages you saved from your browser (File > Save Page As),
-        # if the script finds no links on the live pages
+HOW TO RUN IN VS CODE
+  1. Open this file and press Run (the triangle at the top right).
+     LIST_ONLY = True below, so it only shows what it found.
+  2. If the names look right, change LIST_ONLY to False, save, press Run again.
+  3. Commit data/raw/ksp in the Source Control panel and press Sync Changes.
+
+(Command line also works and overrides the settings:
+ python scripts/download_ksp.py --list-only | --download | --out DIR | --zip
+ | --from-html monthly=page.html annual=page.html)
 
 Running it again is safe: files already downloaded are skipped.
 """
@@ -40,6 +37,26 @@ import urllib.request
 import zipfile
 from html.parser import HTMLParser
 from pathlib import Path
+
+# ============================ SETTINGS ====================================
+# Step 1: keep LIST_ONLY = True and press Run. It only shows what it found.
+# Step 2: when the list looks right, set LIST_ONLY = False and press Run again
+#         to download the PDFs.
+LIST_ONLY = True
+
+# Where the PDFs go. None = this repository's data/raw/ksp folder.
+OUT_DIR = None
+
+# Only if Step 1 finds 0 links: save the KSP pages from your browser
+# (File > Save Page As) into this repository's folder and name them here, e.g.
+# SAVED_PAGES = {"monthly": "monthly.html", "annual": "annual.html"}
+SAVED_PAGES = {}
+
+# Also pack everything into one zip file next to the output folder.
+MAKE_ZIP = False
+# ==========================================================================
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
 
 PAGES = {
     "monthly": "https://ksp.karnataka.gov.in/new-page/Monthly%20Crime%20Review/en",
@@ -143,15 +160,29 @@ def target_name(kind, year, month, used):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--out", default="ksp_pdfs", help="output folder")
-    ap.add_argument("--list-only", action="store_true")
-    ap.add_argument("--zip", action="store_true", help="also write <out>.zip")
-    ap.add_argument("--from-html", nargs="*", default=[],
+    ap.add_argument("--out", default=None, help="output folder")
+    ap.add_argument("--list-only", action="store_true", default=None)
+    ap.add_argument("--download", dest="list_only", action="store_false",
+                    help="download even if LIST_ONLY = True")
+    ap.add_argument("--zip", action="store_true", default=MAKE_ZIP,
+                    help="also write <out>.zip")
+    ap.add_argument("--from-html", nargs="*", default=None,
                     help="kind=path of a saved page, e.g. monthly=page.html")
     args = ap.parse_args()
+    if args.list_only is None:
+        args.list_only = LIST_ONLY
 
-    out = Path(args.out)
-    saved = dict(x.split("=", 1) for x in args.from_html)
+    out = Path(args.out or OUT_DIR or REPO_ROOT / "data" / "raw" / "ksp")
+    if args.from_html is None:
+        saved = dict(SAVED_PAGES)
+    else:
+        saved = dict(x.split("=", 1) for x in args.from_html)
+    for kind, path in saved.items():  # relative names: look in the repo folder
+        if not Path(path).is_absolute() and not Path(path).exists():
+            saved[kind] = str(REPO_ROOT / path)
+    print("Mode: %s" % ("LIST ONLY (nothing is downloaded)" if args.list_only
+                        else "DOWNLOAD"))
+    print("Output folder: %s" % out.resolve())
     rows, used = [], set()
 
     for kind, page_url in PAGES.items():
@@ -168,8 +199,9 @@ def main():
         print("  found %d PDF links" % len(links))
         if not links:
             print("  No PDF links found. The page may build its list with JavaScript.\n"
-                  "  Open it in your browser, use File > Save Page As (complete page),\n"
-                  "  then run:  python download_ksp.py --from-html %s=<saved file>" % kind)
+                  "  Open it in your browser, use File > Save Page As (Webpage, Complete)\n"
+                  "  into the repository folder as %s.html, then set in SETTINGS:\n"
+                  "  SAVED_PAGES = {\"monthly\": \"monthly.html\", \"annual\": \"annual.html\"}" % kind)
 
         folder = out / kind
         folder.mkdir(parents=True, exist_ok=True)
@@ -214,7 +246,12 @@ def main():
     bad = [r for r in rows if r["status"].startswith("FAILED")]
     unl = [r for r in rows if "unlabelled" in r["saved_as"]]
     print("\nPDFs ok: %d   failed: %d   without month/year: %d" % (len(ok), len(bad), len(unl)))
-    if args.list_only or not args.zip:
+    if args.list_only:
+        print("\nThis was a dry run. If the names above look right, set "
+              "LIST_ONLY = False at the top of the file and press Run again.")
+        return 0
+    if not args.zip:
+        print("\nDone. Now commit data/raw/ksp in the Source Control panel and push.")
         return 0
 
     zpath = Path(str(out) + ".zip")

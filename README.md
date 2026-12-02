@@ -36,10 +36,11 @@ pytest
 
 ## Getting the KSP PDFs
 
-The KSP website does not answer cloud machines, so run this on your own
-computer, from the repository folder:
+The KSP website does not answer cloud machines, so this runs on your own
+computer. In VS Code:
 
-```bash
-python scripts/download_ksp.py --out data/raw/ksp
-git add data/raw/ksp && git commit -m "Add KSP PDFs" && git push
-```
+1. Open `scripts/download_ksp.py` and press **Run** (triangle, top right).
+   `LIST_ONLY = True`, so it only lists what it found.
+2. If the names look right, set `LIST_ONLY = False`, save, press **Run** again.
+   The PDFs go to `data/raw/ksp/` with a `manifest.csv`.
+3. In **Source Control**, commit `data/raw/ksp` and press **Sync Changes**.
